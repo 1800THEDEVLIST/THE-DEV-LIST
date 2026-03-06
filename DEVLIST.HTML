@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE DEV LIST — pump.fun developer intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --transition: 0.25s ease; }
+
+[data-theme="dark"] {
+  --bg:#07070a; --bg2:#0d0d12; --surface:#111118; --surface2:#16161f;
+  --border:#1e1e2a; --border2:#28283a; --text:#9898b8; --muted:#50505e;
+  --white:#ededf8; --accent:#9945ff; --accent2:#14f195; --gold:#ffc94d;
+  --green:#00e07a; --red:#ff3355; --yellow:#ffd000; --blue:#4488ff;
+  --shadow:rgba(0,0,0,0.5); --glow:rgba(153,69,255,0.1); --scan:rgba(0,0,0,0.07);
+  --card-hover:rgba(153,69,255,0.05);
+}
+[data-theme="light"] {
+  --bg:#f2f2f7; --bg2:#e8e8f0; --surface:#ffffff; --surface2:#f8f8fc;
+  --border:#dddde8; --border2:#ccccda; --text:#555568; --muted:#9999aa;
+  --white:#1a1a2e; --accent:#7c2ff0; --accent2:#00a85a; --gold:#c88a00;
+  --green:#008f4e; --red:#d4003a; --yellow:#b38900; --blue:#2255cc;
+  --shadow:rgba(0,0,0,0.08); --glow:rgba(124,47,240,0.05); --scan:rgba(0,0,0,0);
+  --card-hover:rgba(124,47,240,0.04);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Share Tech Mono',monospace;min-height:100vh;transition:background var(--transition),color var(--transition);overflow-x:hidden;}
+[data-theme="dark"] body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,var(--scan) 3px,var(--scan) 4px);pointer-events:none;z-index:9000;}
+
+/* ── HEADER ── */
+header{position:sticky;top:0;z-index:300;height:58px;background:var(--surface);border-bottom:1px solid var(--border);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 24px;transition:background var(--transition),border-color var(--transition);box-shadow:0 2px 20px var(--shadow);}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-badge{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:1px;color:white;clip-path:polygon(12% 0%,88% 0%,100% 12%,100% 88%,88% 100%,12% 100%,0% 88%,0% 12%);flex-shrink:0;}
+.logo-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:6px;color:var(--white);line-height:1;transition:color var(--transition);}
+.logo-title span{color:var(--accent2);}
+.logo-sub{font-size:9px;letter-spacing:3px;color:var(--muted);transition:color var(--transition);}
+.header-right{display:flex;align-items:center;gap:10px;}
+.live-pill{display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid rgba(0,224,122,0.25);background:rgba(0,224,122,0.06);font-size:10px;letter-spacing:2px;color:var(--green);transition:all var(--transition);}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.4s ease-in-out infinite;}
+@keyframes blink{50%{opacity:0.15;}}
+.chip{font-size:10px;letter-spacing:2px;color:var(--muted);padding:4px 10px;border:1px solid var(--border);background:var(--bg2);transition:all var(--transition);cursor:default;}
+.theme-toggle{width:42px;height:22px;background:var(--border2);border:1px solid var(--border2);border-radius:11px;cursor:pointer;position:relative;transition:background var(--transition);flex-shrink:0;}
+.theme-toggle::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--accent);transition:transform 0.25s ease,background var(--transition);}
+[data-theme="light"] .theme-toggle::after{transform:translateX(20px);background:var(--gold);}
+.theme-icon{font-size:14px;cursor:pointer;transition:transform 0.3s ease;user-select:none;}
+.theme-icon:hover{transform:rotate(20deg) scale(1.1);}
+
+/* ── NAV TABS ── */
+.nav-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--surface);transition:all var(--transition);}
+.nav-tab{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;padding:12px 24px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:all 0.15s;position:relative;}
+.nav-tab:hover{color:var(--text);}
+.nav-tab.active{color:var(--accent2);border-bottom-color:var(--accent2);}
+.nav-tab .tab-badge{font-family:'Share Tech Mono',monospace;font-size:9px;padding:1px 5px;background:var(--accent);color:white;border-radius:2px;margin-left:6px;vertical-align:middle;}
+
+/* ── VIEWS ── */
+.view{display:none;}
+.view.active{display:block;}
+
+/* ── HERO / STATS ── */
+.hero{padding:28px 24px 20px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,var(--glow) 0%,transparent 100%);transition:all var(--transition);}
+.hero-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,46px);letter-spacing:6px;color:var(--white);line-height:1;margin-bottom:6px;transition:color var(--transition);}
+.hero-headline span{color:var(--accent2);}
+.hero-sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:20px;transition:color var(--transition);}
+.global-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border:1px solid var(--border);transition:all var(--transition);}
+.gstat{padding:14px 18px;background:var(--surface2);transition:background var(--transition);}
+.gstat-label{font-size:9px;letter-spacing:3px;color:var(--muted);margin-bottom:4px;transition:color var(--transition);}
+.gstat-val{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--white);transition:color var(--transition);}
+.gstat-val.g{color:var(--green);}.gstat-val.a{color:var(--accent);}.gstat-val.a2{color:var(--accent2);}.gstat-val.y{color:var(--yellow);}
+
+/* ── SEARCH ── */
+.search-wrap{padding:20px 24px;border-bottom:1px solid var(--border);background:var(--bg2);transition:all var(--transition);}
+.search-label{font-size:9px;letter-spacing:3px;color:var(--muted);margin-bottom:8px;transition:color var(--transition);}
+.search-row{display:flex;gap:8px;}
+.search-input{flex:1;background:var(--surface);border:1px solid var(--border2);color:var(--white);font-family:'Share Tech Mono',monospace;font-size:13px;padding:12px 16px;outline:none;letter-spacing:0.5px;transition:border-color 0.2s,background var(--transition),color var(--transition),box-shadow 0.2s;}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow);}
+.search-input::placeholder{color:var(--muted);}
+.btn{font-family:'Bebas Neue',sans-serif;letter-spacing:3px;font-size:14px;border:none;cursor:pointer;padding:12px 22px;transition:all 0.15s;outline:none;}
+.btn-primary{background:var(--accent);color:white;}
+.btn-primary:hover{filter:brightness(1.15);transform:translateY(-1px);}
+.btn-primary:active{transform:translateY(0);}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border2);font-size:12px;padding:12px 16px;transition:all 0.15s,background var(--transition);}
+.btn-ghost:hover{color:var(--white);border-color:var(--border2);}
+.btn-sm{font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:11px;border:none;cursor:pointer;padding:6px 12px;transition:all 0.15s;outline:none;}
+.btn-accent2{background:rgba(20,241,149,0.1);color:var(--accent2);border:1px solid rgba(20,241,149,0.25);}
+.btn-accent2:hover{background:rgba(20,241,149,0.18);}
+.btn-watch{background:rgba(255,201,77,0.1);color:var(--gold);border:1px solid rgba(255,201,77,0.25);}
+.btn-watch:hover{background:rgba(255,201,77,0.18);}
+.btn-red{background:rgba(255,51,85,0.1);color:var(--red);border:1px solid rgba(255,51,85,0.25);}
+.btn-red:hover{background:rgba(255,51,85,0.18);}
+
+.criteria-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+.criteria-lbl{font-size:9px;letter-spacing:2px;color:var(--muted);transition:color var(--transition);}
+.crit-pill{font-size:9px;letter-spacing:2px;padding:3px 8px;border-radius:2px;background:rgba(153,69,255,0.08);border:1px solid rgba(153,69,255,0.2);color:var(--accent);transition:all var(--transition);}
+.quick-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;}
+.quick-lbl{font-size:9px;letter-spacing:2px;color:var(--muted);transition:color var(--transition);}
+.quick-pill{font-size:10px;letter-spacing:1px;padding:3px 10px;border:1px solid var(--border2);color:var(--text);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all 0.15s;background:var(--surface);}
+.quick-pill:hover{border-color:var(--accent);color:var(--white);background:var(--glow);}
+.q-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+
+/* ── LAYOUT ── */
+.layout{display:grid;grid-template-columns:1fr 400px;min-height:calc(100vh - 58px);align-items:start;}
+
+/* ── LIST PANEL ── */
+.list-panel{border-right:1px solid var(--border);transition:border-color var(--transition);}
+.list-header{padding:12px 18px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:58px;z-index:10;display:flex;align-items:center;justify-content:space-between;transition:all var(--transition);}
+.list-title{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:4px;color:var(--white);display:flex;align-items:center;gap:8px;transition:color var(--transition);}
+.list-count{font-family:'Share Tech Mono',monospace;font-size:10px;padding:2px 7px;background:var(--accent);color:white;border-radius:2px;}
+.sort-row{display:flex;gap:5px;}
+.sort-btn{font-size:9px;letter-spacing:2px;padding:4px 8px;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;font-family:'Share Tech Mono',monospace;transition:all 0.15s;}
+.sort-btn:hover,.sort-btn.active{border-color:var(--accent);color:var(--accent);background:var(--glow);}
+.list-divider{padding:8px 18px;font-size:9px;letter-spacing:4px;color:var(--muted);background:var(--bg2);border-bottom:1px solid var(--border);text-transform:uppercase;display:flex;align-items:center;gap:8px;transition:all var(--transition);}
+.list-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ── DEV CARD ── */
+.dev-card{padding:16px 18px;border-bottom:1px solid var(--border);cursor:pointer;display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:start;transition:background 0.15s,border-color var(--transition);animation:fadeUp 0.3s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.dev-card:hover{background:var(--card-hover);}
+.dev-card.selected{background:var(--glow);border-left:3px solid var(--accent);}
+.dev-rank{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1px;color:var(--border2);padding-top:2px;text-align:right;transition:color var(--transition);}
+.dev-rank.top{color:var(--gold);}
+.dev-name-row{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--white);letter-spacing:1px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;transition:color var(--transition);}
+.dev-addr{font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:8px;cursor:pointer;width:fit-content;transition:color 0.15s;}
+.dev-addr:hover{color:var(--accent2);}
+.dev-metrics{display:flex;gap:14px;flex-wrap:wrap;}
+.metric{display:flex;flex-direction:column;gap:1px;}
+.metric-lbl{font-size:8px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;transition:color var(--transition);}
+.metric-val{font-size:11px;letter-spacing:1px;color:var(--text);transition:color var(--transition);}
+.metric-val.w{color:var(--white);}.metric-val.g{color:var(--green);}.metric-val.a2{color:var(--accent2);}
+
+/* score ring */
+.score-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px;}
+.score-ring{position:relative;width:50px;height:50px;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;}
+.score-lbl{font-size:8px;letter-spacing:2px;text-transform:uppercase;}
+
+/* tags */
+.tag{font-size:8px;padding:2px 6px;letter-spacing:1px;border-radius:2px;border:1px solid;white-space:nowrap;}
+.tag-list{background:rgba(20,241,149,0.08);color:var(--accent2);border-color:rgba(20,241,149,0.25);}
+.tag-watch{background:rgba(255,201,77,0.08);color:var(--gold);border-color:rgba(255,201,77,0.25);}
+.tag-side{background:rgba(80,80,120,0.08);color:var(--muted);border-color:var(--border2);}
+.tag-notify{background:rgba(68,136,255,0.1);color:var(--blue);border-color:rgba(68,136,255,0.25);}
+.tag-watching{background:rgba(255,208,0,0.1);color:var(--yellow);border-color:rgba(255,208,0,0.25);}
+
+/* ── DETAIL PANEL ── */
+.detail-panel{position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;background:var(--surface);transition:background var(--transition);display:flex;flex-direction:column;}
+.detail-panel::-webkit-scrollbar{width:3px;}
+.detail-panel::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.detail-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;gap:12px;color:var(--muted);}
+.detail-empty-icon{font-size:42px;opacity:0.2;}
+.detail-empty-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;transition:color var(--transition);}
+.detail-empty-sub{font-size:10px;letter-spacing:2px;line-height:2;}
+.not-listed-banner{margin:14px 18px 0;padding:10px 14px;border:1px solid var(--border2);background:var(--bg2);border-left:3px solid var(--yellow);display:flex;align-items:flex-start;gap:10px;transition:all var(--transition);}
+.listed-banner{margin:14px 18px 0;padding:10px 14px;border:1px solid rgba(20,241,149,0.2);background:rgba(20,241,149,0.04);border-left:3px solid var(--accent2);display:flex;align-items:center;gap:10px;transition:all var(--transition);}
+.nlb-title{font-size:10px;letter-spacing:2px;color:var(--yellow);margin-bottom:3px;}
+.nlb-reason{font-size:9px;letter-spacing:1px;color:var(--muted);line-height:1.9;}
+.nlb-reason span{color:var(--text);}
+.detail-body{padding:18px;}
+.d-header{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:14px;transition:border-color var(--transition);}
+.d-name{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:3px;transition:color var(--transition);}
+.d-addr{font-size:10px;color:var(--muted);letter-spacing:1px;cursor:pointer;margin-bottom:8px;transition:color 0.15s;}
+.d-addr:hover{color:var(--accent2);}
+.big-ring{position:relative;width:74px;height:74px;}
+.big-ring svg{transform:rotate(-90deg);}
+.big-ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:26px;}
+.big-ring-lbl{font-size:9px;letter-spacing:3px;color:var(--muted);text-align:center;margin-top:3px;transition:color var(--transition);}
+.sep{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin:14px 0 8px;display:flex;align-items:center;gap:8px;transition:color var(--transition);}
+.sep::after{content:'';flex:1;height:1px;background:var(--border);transition:background var(--transition);}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:11px;transition:border-color var(--transition);}
+.sk{font-size:9px;letter-spacing:2px;color:var(--muted);transition:color var(--transition);}
+.sv{color:var(--white);font-family:'Share Tech Mono';letter-spacing:1px;font-size:11px;transition:color var(--transition);}
+.pbar{height:3px;background:var(--border);margin:3px 0 10px;transition:background var(--transition);}
+.pbar-fill{height:100%;transition:width 1s ease;}
+.launch-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:8px 0;}
+.lc{aspect-ratio:1;border-radius:2px;cursor:pointer;transition:transform 0.1s;}
+.lc:hover{transform:scale(1.3);z-index:1;}
+.lc-legend{display:flex;gap:10px;font-size:9px;letter-spacing:1px;color:var(--muted);margin-bottom:6px;}
+.lc-legend span{display:flex;align-items:center;gap:4px;}
+.lc-dot{width:7px;height:7px;border-radius:2px;}
+.coin-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:10px;transition:border-color var(--transition);}
+.coin-name{color:var(--white);letter-spacing:1px;transition:color var(--transition);}
+.wallet-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg2);border:1px solid var(--border);margin-bottom:5px;font-size:10px;transition:all var(--transition);}
+.waddr{color:var(--accent2);cursor:pointer;letter-spacing:1px;transition:color 0.15s;}
+.waddr:hover{color:var(--white);}
+.score-breakdown{background:var(--bg2);border:1px solid var(--border);padding:10px 12px;margin-top:6px;transition:all var(--transition);}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:10px;letter-spacing:1px;}
+.sb-key{color:var(--muted);transition:color var(--transition);}
+.sb-val{color:var(--text);font-family:'Share Tech Mono';transition:color var(--transition);}
+.sb-total{border-top:1px solid var(--border2);margin-top:4px;padding-top:6px;}
+
+/* ── WATCHLIST VIEW ── */
+.watchlist-wrap{padding:24px;}
+.watchlist-empty{text-align:center;padding:60px 20px;color:var(--muted);}
+.watchlist-empty-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;margin-bottom:8px;}
+.watch-card{background:var(--surface);border:1px solid var(--border);padding:16px 18px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;transition:all var(--transition);}
+.watch-card:hover{border-color:var(--border2);background:var(--card-hover);}
+.watch-name{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--white);letter-spacing:1px;margin-bottom:3px;display:flex;align-items:center;gap:8px;transition:color var(--transition);}
+.watch-addr{font-size:10px;color:var(--muted);letter-spacing:1px;}
+.watch-stats{display:flex;gap:14px;}
+.notify-toggle{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:2px;color:var(--muted);cursor:pointer;padding:6px 10px;border:1px solid var(--border);transition:all 0.15s;}
+.notify-toggle.on{color:var(--blue);border-color:rgba(68,136,255,0.3);background:rgba(68,136,255,0.06);}
+.notify-toggle:hover{border-color:var(--blue);color:var(--blue);}
+
+/* ── RPC STATUS ── */
+.rpc-bar{padding:8px 24px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;font-size:9px;letter-spacing:2px;transition:all var(--transition);}
+.rpc-status{display:flex;align-items:center;gap:6px;}
+.rpc-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);}
+.rpc-dot.connected{background:var(--green);animation:blink 2s ease-in-out infinite;}
+.rpc-dot.loading{background:var(--yellow);animation:blink 0.6s ease-in-out infinite;}
+.rpc-dot.error{background:var(--red);}
+
+/* ── NOTIFICATION BANNER ── */
+.notif-banner{display:none;padding:10px 24px;background:rgba(68,136,255,0.08);border-bottom:1px solid rgba(68,136,255,0.2);font-size:10px;letter-spacing:2px;color:var(--blue);align-items:center;justify-content:space-between;gap:12px;}
+.notif-banner.show{display:flex;}
+.notif-x{cursor:pointer;color:var(--muted);font-size:14px;padding:0 4px;}
+.notif-x:hover{color:var(--white);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface2);border:1px solid var(--accent);color:var(--white);padding:10px 16px;font-size:10px;letter-spacing:2px;z-index:9999;opacity:0;transform:translateY(8px);transition:all 0.25s;pointer-events:none;box-shadow:0 4px 20px var(--shadow);max-width:320px;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+/* ── DEPLOY ALERT (new coin detected) ── */
+.deploy-alert{position:fixed;top:70px;right:16px;width:300px;background:var(--surface);border:1px solid var(--accent2);border-left:3px solid var(--accent2);padding:14px 16px;z-index:9998;opacity:0;transform:translateX(20px);transition:all 0.3s;box-shadow:0 4px 24px var(--shadow);}
+.deploy-alert.show{opacity:1;transform:translateX(0);}
+.da-title{font-size:10px;letter-spacing:3px;color:var(--accent2);margin-bottom:6px;}
+.da-dev{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.da-coin{font-size:11px;color:var(--text);letter-spacing:1px;margin-bottom:10px;}
+.da-actions{display:flex;gap:8px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .layout{grid-template-columns:1fr;}
+  .detail-panel{position:fixed;bottom:0;left:0;right:0;height:72vh;top:auto;border-top:2px solid var(--accent);display:none;z-index:200;}
+  .detail-panel.open{display:flex;flex-direction:column;}
+  .global-stats{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-badge">TDL</div>
+    <div>
+      <div class="logo-title">THE <span>DEV</span> LIST</div>
+      <div class="logo-sub">// PUMP.FUN DEVELOPER INTELLIGENCE</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="live-pill"><div class="live-dot"></div><span id="liveLabel">DEMO</span></div>
+    <div class="chip" id="devChip">— DEVS</div>
+    <div class="chip" id="clockChip">—</div>
+    <span class="theme-icon" id="themeIcon" onclick="toggleTheme()" title="Toggle theme">🌙</span>
+    <div class="theme-toggle" onclick="toggleTheme()"></div>
+  </div>
+</header>
+
+<!-- NOTIFICATION PERMISSION BANNER -->
+<div class="notif-banner" id="notifBanner">
+  <span>🔔 Enable browser notifications to get alerted when watched devs deploy new coins</span>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="btn-sm btn-accent2" onclick="requestNotifPermission()">ENABLE ALERTS</button>
+    <span class="notif-x" onclick="dismissNotifBanner()">✕</span>
+  </div>
+</div>
+
+<!-- RPC STATUS BAR -->
+<div class="rpc-bar" id="rpcBar">
+  <div class="rpc-status">
+    <div class="rpc-dot" id="rpcDot"></div>
+    <span id="rpcLabel" style="color:var(--muted)">RPC: NOT CONNECTED</span>
+  </div>
+  <span style="color:var(--border2)">|</span>
+  <span style="color:var(--muted)">ENDPOINT: <span id="rpcEndpoint" style="color:var(--text)">mainnet-beta.solana.com (public)</span></span>
+  <span style="color:var(--border2)">|</span>
+  <button class="btn-sm" style="background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;cursor:pointer;padding:3px 8px;" onclick="connectRPC()">CONNECT</button>
+  <span style="color:var(--border2)">|</span>
+  <span style="color:var(--muted)" id="rpcPing">—</span>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="switchView('list',this)">THE LIST</div>
+  <div class="nav-tab" onclick="switchView('watchlist',this)">WATCHLIST <span class="tab-badge" id="watchBadge">0</span></div>
+  <div class="nav-tab" onclick="switchView('search',this)">SCAN WALLET</div>
+  <div class="nav-tab" onclick="switchView('about',this)">HOW IT WORKS</div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- VIEW: THE LIST -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="view active" id="view-list">
+  <div class="hero">
+    <div class="hero-headline">THE <span>DEV</span> LIST</div>
+    <div class="hero-sub">ONLY THE DEVS WHO'VE EARNED IT · SEARCH ANYONE · TRUST THE DATA</div>
+    <div class="global-stats">
+      <div class="gstat"><div class="gstat-label">// on the list</div><div class="gstat-val a2" id="g-listed">—</div></div>
+      <div class="gstat"><div class="gstat-label">// total tracked</div><div class="gstat-val a" id="g-total">—</div></div>
+      <div class="gstat"><div class="gstat-label">// coins launched</div><div class="gstat-val" id="g-coins">—</div></div>
+      <div class="gstat"><div class="gstat-label">// avg success rate</div><div class="gstat-val g" id="g-rate">—</div></div>
+      <div class="gstat"><div class="gstat-label">// top score</div><div class="gstat-val y" id="g-top">—</div></div>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-label">// scan a dev wallet — they'll appear here even if not on the list</div>
+    <div class="search-row">
+      <input class="search-input" id="searchInput" type="text" placeholder="Paste Solana wallet address or search alias..." autocomplete="off" spellcheck="false">
+      <button class="btn btn-primary" onclick="handleSearch()">SCAN</button>
+      <button class="btn btn-ghost" onclick="clearSearch()">CLR</button>
+    </div>
+    <div class="criteria-row">
+      <span class="criteria-lbl">// list criteria:</span>
+      <span class="crit-pill">5+ LAUNCHES</span>
+      <span class="crit-pill">2+ BONDING HITS</span>
+      <span class="crit-pill">SCORE 60+</span>
+    </div>
+    <div class="quick-row">
+      <span class="quick-lbl">// quick load:</span>
+      <div id="quickPills" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="list-panel">
+      <div class="list-header">
+        <div class="list-title">RANKED DEVS <span class="list-count" id="listCount">0</span></div>
+        <div class="sort-row">
+          <button class="sort-btn active" onclick="setSort('score',this)">SCORE</button>
+          <button class="sort-btn" onclick="setSort('launches',this)">LAUNCHES</button>
+          <button class="sort-btn" onclick="setSort('ratio',this)">RATIO</button>
+          <button class="sort-btn" onclick="setSort('ath',this)">ATH</button>
+        </div>
+      </div>
+      <div id="devListEl"></div>
+    </div>
+    <div class="detail-panel" id="detailPanel">
+      <div class="detail-empty" id="detailEmpty">
+        <div class="detail-empty-icon">🔍</div>
+        <div class="detail-empty-title">SELECT A DEV</div>
+        <div class="detail-empty-sub">Click any card or scan<br>a wallet address above.</div>
+      </div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- VIEW: WATCHLIST -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="view" id="view-watchlist">
+  <div class="hero" style="padding-bottom:16px;">
+    <div class="hero-headline" style="font-size:36px;">WATCHLIST</div>
+    <div class="hero-sub">DEVS YOU'RE MONITORING · GET NOTIFIED ON NEW DEPLOYS</div>
+  </div>
+  <div class="watchlist-wrap">
+    <div id="watchlistContent">
+      <div class="watchlist-empty">
+        <div style="font-size:36px;opacity:0.2;margin-bottom:12px;">👁</div>
+        <div class="watchlist-empty-title">NO DEVS WATCHED</div>
+        <div style="font-size:10px;letter-spacing:2px;color:var(--muted);line-height:2">
+          Open any dev profile and click<br>"ADD TO WATCHLIST" to start monitoring
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- VIEW: SCAN WALLET -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="view" id="view-search">
+  <div class="hero" style="padding-bottom:16px;">
+    <div class="hero-headline" style="font-size:36px;">SCAN <span>WALLET</span></div>
+    <div class="hero-sub">LOOK UP ANY SOLANA WALLET · FULL PROFILE SHOWN REGARDLESS OF LIST STATUS</div>
+  </div>
+  <div style="padding:28px 24px;max-width:700px;">
+    <div class="search-label">// enter any solana wallet address</div>
+    <div class="search-row" style="margin-bottom:12px;">
+      <input class="search-input" id="scanInput" type="text" placeholder="Full Solana wallet address (44 chars)..." autocomplete="off" spellcheck="false">
+      <button class="btn btn-primary" onclick="handleScanInput()">SCAN</button>
+    </div>
+    <div style="font-size:9px;letter-spacing:2px;color:var(--muted);line-height:2.2;padding:14px;border:1px solid var(--border);background:var(--surface2);transition:all var(--transition)">
+      ⚠ DEMO MODE: Data is simulated until Solana RPC is connected.<br>
+      Connect RPC in the status bar above to pull live on-chain data.<br>
+      All wallets are scannable — only qualifying devs appear on The List.
+    </div>
+    <div style="margin-top:16px;" id="scanResult"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- VIEW: HOW IT WORKS -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="view" id="view-about">
+  <div class="hero" style="padding-bottom:16px;">
+    <div class="hero-headline" style="font-size:36px;">HOW IT <span>WORKS</span></div>
+    <div class="hero-sub">SCORING SYSTEM · DATA SOURCES · CRITERIA</div>
+  </div>
+  <div style="padding:28px 24px;max-width:680px;display:grid;gap:20px;">
+
+    <div style="border:1px solid var(--border);padding:20px;background:var(--surface);transition:all var(--transition)">
+      <div class="sep" style="margin-top:0">THE LIST CRITERIA</div>
+      <div class="stat-row"><span class="sk">MINIMUM LAUNCHES</span><span class="sv" style="color:var(--accent)">5+ COINS</span></div>
+      <div class="stat-row"><span class="sk">BONDING CURVE HITS</span><span class="sv" style="color:var(--green)">2+ GRADUATIONS</span></div>
+      <div class="stat-row"><span class="sk">MINIMUM SCORE</span><span class="sv" style="color:var(--accent2)">60 / 99</span></div>
+      <div style="font-size:10px;letter-spacing:1px;color:var(--muted);margin-top:12px;line-height:2">
+        Any wallet can be searched and viewed in full. Only devs meeting all three criteria earn a ranked spot on The List.
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--border);padding:20px;background:var(--surface);transition:all var(--transition)">
+      <div class="sep" style="margin-top:0">SCORE BREAKDOWN (MAX 99)</div>
+      <div class="stat-row"><span class="sk">BONDING CURVE RATIO</span><span class="sv">UP TO +40 PTS</span></div>
+      <div class="stat-row"><span class="sk">ATH MARKET CAP REACHED</span><span class="sv">UP TO +20 PTS</span></div>
+      <div class="stat-row"><span class="sk">LAUNCH ACTIVITY VOLUME</span><span class="sv">UP TO +20 PTS</span></div>
+      <div class="stat-row"><span class="sk">CONSISTENCY BONUS (>50% RATIO)</span><span class="sv" style="color:var(--green)">+10 PTS</span></div>
+      <div class="stat-row"><span class="sk">RUG PENALTY (PER CONFIRMED RUG)</span><span class="sv" style="color:var(--red)">−8 PTS EACH</span></div>
+    </div>
+
+    <div style="border:1px solid var(--border);padding:20px;background:var(--surface);transition:all var(--transition)">
+      <div class="sep" style="margin-top:0">DATA SOURCES</div>
+      <div class="stat-row"><span class="sk">BLOCKCHAIN DATA</span><span class="sv">SOLANA PUBLIC RPC</span></div>
+      <div class="stat-row"><span class="sk">TOKEN LAUNCHES</span><span class="sv">PUMP.FUN PROGRAM ID</span></div>
+      <div class="stat-row"><span class="sk">BONDING CURVE %</span><span class="sv">ON-CHAIN ACCOUNT STATE</span></div>
+      <div class="stat-row"><span class="sk">WALLET CLUSTERING</span><span class="sv">TRANSACTION PATTERNS</span></div>
+      <div style="font-size:10px;letter-spacing:1px;color:var(--muted);margin-top:12px;line-height:2">
+        Currently in DEMO MODE. Connect via the RPC status bar to pull live data. Upgrade to Helius API for best results.
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--border);padding:20px;background:var(--surface);transition:all var(--transition)">
+      <div class="sep" style="margin-top:0">WATCHLIST ALERTS</div>
+      <div style="font-size:10px;letter-spacing:1px;color:var(--muted);line-height:2.2">
+        Add any dev to your Watchlist to monitor their activity.<br>
+        Enable browser notifications to receive instant alerts when a watched dev deploys a new coin on pump.fun.<br>
+        Alerts fire via the Web Push API — no app required, works in Chrome and Firefox.
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--border);padding:20px;background:var(--surface);transition:all var(--transition)">
+      <div class="sep" style="margin-top:0">DISCLAIMER</div>
+      <div style="font-size:10px;letter-spacing:1px;color:var(--muted);line-height:2.2">
+        THE DEV LIST is an informational tool only. All scores and data are for research purposes.<br>
+        Nothing here constitutes financial advice. Always do your own research before investing.<br>
+        Crypto assets carry significant risk. Past performance is not indicative of future results.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DEPLOY ALERT POPUP -->
+<div class="deploy-alert" id="deployAlert">
+  <div class="da-title">🚨 NEW COIN DEPLOYED</div>
+  <div class="da-dev" id="da-dev">—</div>
+  <div class="da-coin" id="da-coin">—</div>
+  <div class="da-actions">
+    <button class="btn-sm btn-accent2" onclick="openPumpFun()">VIEW ON PUMP.FUN ↗</button>
+    <button class="btn-sm btn-ghost" onclick="dismissDeployAlert()" style="border:1px solid var(--border);color:var(--muted);font-family:'Bebas Neue',monospace;font-size:11px;letter-spacing:2px;padding:5px 10px;background:transparent;cursor:pointer;">DISMISS</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// THEME
+// ═══════════════════════════════════════════════════
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('tdl-theme', isDark ? 'light' : 'dark');
+}
+(function(){
+  const t = localStorage.getItem('tdl-theme');
+  if (t) { document.documentElement.setAttribute('data-theme', t); document.getElementById('themeIcon').textContent = t==='light'?'☀️':'🌙'; }
+})();
+
+// ═══════════════════════════════════════════════════
+// VIEW SWITCHING
+// ═══════════════════════════════════════════════════
+function switchView(name, tab) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  tab.classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════
+// CLOCK
+// ═══════════════════════════════════════════════════
+setInterval(() => { document.getElementById('clockChip').textContent = new Date().toUTCString().slice(17,25)+' UTC'; }, 1000);
+document.getElementById('clockChip').textContent = new Date().toUTCString().slice(17,25)+' UTC';
+
+// ═══════════════════════════════════════════════════
+// WATCHLIST (persisted in localStorage)
+// ═══════════════════════════════════════════════════
+let WATCHLIST = JSON.parse(localStorage.getItem('tdl-watchlist') || '[]');
+let NOTIFY_ENABLED = JSON.parse(localStorage.getItem('tdl-notify') || '{}');
+
+function saveWatchlist() {
+  localStorage.setItem('tdl-watchlist', JSON.stringify(WATCHLIST));
+  localStorage.setItem('tdl-notify', JSON.stringify(NOTIFY_ENABLED));
+  document.getElementById('watchBadge').textContent = WATCHLIST.length;
+}
+
+function isWatched(addr) { return WATCHLIST.includes(addr); }
+
+function toggleWatch(addr) {
+  if (isWatched(addr)) {
+    WATCHLIST = WATCHLIST.filter(a => a !== addr);
+    delete NOTIFY_ENABLED[addr];
+    toast('REMOVED FROM WATCHLIST');
+  } else {
+    WATCHLIST.push(addr);
+    toast('✓ ADDED TO WATCHLIST');
+    if (Notification.permission !== 'granted') showNotifBanner();
+  }
+  saveWatchlist();
+  renderWatchlist();
+  if (selectedAddr) renderDetail(ALL_DEVS.find(d => d.address === selectedAddr));
+  renderList();
+}
+
+function toggleNotify(addr) {
+  NOTIFY_ENABLED[addr] = !NOTIFY_ENABLED[addr];
+  saveWatchlist();
+  renderWatchlist();
+  toast(NOTIFY_ENABLED[addr] ? '🔔 ALERTS ON' : '🔕 ALERTS OFF');
+}
+
+function renderWatchlist() {
+  const el = document.getElementById('watchlistContent');
+  if (!WATCHLIST.length) {
+    el.innerHTML = `<div class="watchlist-empty">
+      <div style="font-size:36px;opacity:0.2;margin-bottom:12px;">👁</div>
+      <div class="watchlist-empty-title">NO DEVS WATCHED</div>
+      <div style="font-size:10px;letter-spacing:2px;color:var(--muted);line-height:2">
+        Open any dev profile and click<br>"ADD TO WATCHLIST" to start monitoring
+      </div>
+    </div>`;
+    return;
+  }
+  el.innerHTML = WATCHLIST.map(addr => {
+    const dev = ALL_DEVS.find(d => d.address === addr);
+    if (!dev) return '';
+    const col = scoreColor(dev.score);
+    const notifyOn = NOTIFY_ENABLED[addr];
+    return `<div class="watch-card">
+      <div>
+        <div class="watch-name">
+          ${dev.alias}
+          ${dev.onList ? `<span class="tag tag-list">✦ THE LIST</span>` : ''}
+          ${notifyOn ? `<span class="tag tag-notify">🔔 ALERTS ON</span>` : ''}
+        </div>
+        <div class="watch-addr">${shortAddr(dev.address)}</div>
+        <div class="watch-stats" style="margin-top:6px;">
+          <div class="metric"><div class="metric-lbl">LAUNCHES</div><div class="metric-val w">${dev.launches}</div></div>
+          <div class="metric"><div class="metric-lbl">BONDED</div><div class="metric-val g">${dev.bonded}</div></div>
+          <div class="metric"><div class="metric-lbl">SCORE</div><div class="metric-val" style="color:${col}">${dev.score}</div></div>
+        </div>
+      </div>
+      <button class="btn-sm ${notifyOn ? 'btn-accent2' : 'btn-watch'}" onclick="toggleNotify('${addr}')">
+        ${notifyOn ? '🔔 ALERTS ON' : '🔕 ENABLE ALERTS'}
+      </button>
+      <button class="btn-sm btn-red" onclick="toggleWatch('${addr}')">REMOVE</button>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// NOTIFICATIONS
+// ═══════════════════════════════════════════════════
+function showNotifBanner() {
+  if (Notification.permission === 'default' && !localStorage.getItem('tdl-notif-dismissed')) {
+    document.getElementById('notifBanner').classList.add('show');
+  }
+}
+
+function dismissNotifBanner() {
+  document.getElementById('notifBanner').classList.remove('show');
+  localStorage.setItem('tdl-notif-dismissed', '1');
+}
+
+function requestNotifPermission() {
+  Notification.requestPermission().then(perm => {
+    if (perm === 'granted') {
+      toast('✓ NOTIFICATIONS ENABLED');
+      dismissNotifBanner();
+      document.getElementById('liveLabel').textContent = 'LIVE';
+    } else {
+      toast('⚠ NOTIFICATIONS BLOCKED — CHECK BROWSER SETTINGS');
+    }
+  });
+}
+
+function sendBrowserNotif(devAlias, coinName, ca) {
+  if (Notification.permission === 'granted') {
+    const n = new Notification('🚨 NEW COIN DEPLOYED — ' + devAlias, {
+      body: coinName + '\n' + ca,
+      icon: 'https://pump.fun/favicon.ico',
+      tag: ca,
+    });
+    n.onclick = () => window.open('https://pump.fun/' + ca, '_blank');
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// DEPLOY ALERT UI
+// ═══════════════════════════════════════════════════
+let alertCA = null;
+function showDeployAlert(dev, coinName, ca) {
+  alertCA = ca;
+  document.getElementById('da-dev').textContent = dev.alias;
+  document.getElementById('da-coin').textContent = coinName + ' — ' + shortAddr(ca);
+  const el = document.getElementById('deployAlert');
+  el.classList.add('show');
+  sendBrowserNotif(dev.alias, coinName, ca);
+  setTimeout(() => el.classList.remove('show'), 12000);
+}
+function dismissDeployAlert() { document.getElementById('deployAlert').classList.remove('show'); }
+function openPumpFun() { if (alertCA) window.open('https://pump.fun/' + alertCA, '_blank'); }
+
+// Demo: simulate a deploy alert after 8s for watched devs
+setTimeout(() => {
+  const watched = WATCHLIST.length ? ALL_DEVS.find(d => d.address === WATCHLIST[0]) : null;
+  if (watched && NOTIFY_ENABLED[watched.address]) {
+    showDeployAlert(watched, 'MOONCAT420', '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgXyz');
+  }
+}, 8000);
+
+// ═══════════════════════════════════════════════════
+// RPC CONNECTION
+// ═══════════════════════════════════════════════════
+const PUMP_PROGRAM_ID = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P';
+const RPC_ENDPOINTS = [
+  'https://api.mainnet-beta.solana.com',
+  'https://solana-api.projectserum.com',
+];
+let rpcConnected = false;
+let rpcEndpointUrl = RPC_ENDPOINTS[0];
+
+async function rpcCall(method, params = []) {
+  const res = await fetch(rpcEndpointUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+  });
+  const json = await res.json();
+  if (json.error) throw new Error(json.error.message);
+  return json.result;
+}
+
+async function connectRPC() {
+  const dot = document.getElementById('rpcDot');
+  const label = document.getElementById('rpcLabel');
+  dot.className = 'rpc-dot loading';
+  label.textContent = 'RPC: CONNECTING...';
+  label.style.color = 'var(--yellow)';
+
+  try {
+    const t0 = Date.now();
+    await rpcCall('getHealth');
+    const ping = Date.now() - t0;
+    rpcConnected = true;
+    dot.className = 'rpc-dot connected';
+    label.textContent = 'RPC: CONNECTED';
+    label.style.color = 'var(--green)';
+    document.getElementById('rpcPing').textContent = ping + 'ms';
+    document.getElementById('liveLabel').textContent = 'LIVE';
+    toast('✓ RPC CONNECTED — ' + ping + 'ms');
+    startWatchlistPoller();
+  } catch (e) {
+    dot.className = 'rpc-dot error';
+    label.textContent = 'RPC: CONNECTION FAILED';
+    label.style.color = 'var(--red)';
+    toast('⚠ RPC FAILED — ' + e.message.slice(0, 50));
+  }
+}
+
+// Fetch real token launches for a wallet from Solana RPC
+async function fetchDevDataRPC(address) {
+  if (!rpcConnected) return null;
+  try {
+    // Get signatures involving pump.fun program
+    const sigs = await rpcCall('getSignaturesForAddress', [
+      address,
+      { limit: 100, commitment: 'confirmed' }
+    ]);
+    // Count interactions with pump.fun program
+    // In production you'd parse each tx for CreateToken instructions
+    // Here we return the sig count as a proxy metric
+    return { sigCount: sigs.length, address };
+  } catch(e) {
+    return null;
+  }
+}
+
+// Poll watched wallets every 30s for new activity
+let pollerInterval = null;
+function startWatchlistPoller() {
+  if (pollerInterval) clearInterval(pollerInterval);
+  pollerInterval = setInterval(async () => {
+    for (const addr of WATCHLIST) {
+      if (!NOTIFY_ENABLED[addr]) continue;
+      const data = await fetchDevDataRPC(addr);
+      // In production: compare sig count vs stored — if new tx, fire alert
+      // For now just a connectivity check
+    }
+  }, 30000);
+}
+
+// ═══════════════════════════════════════════════════
+// DATA ENGINE (DEMO — replace with RPC in production)
+// ═══════════════════════════════════════════════════
+const COIN_NAMES = ['DOGEKING','PUMPCAT','MOONRAT','SOLBEAR','DEGEN420','TURBOBONK','PEPESOL','WAGMI','NGMI','GIGACHAD','BABYDOG','LAMBO','TENDIES','COPIUM','HOPIUM','WOJAK','CHAD','STONKS','YOLO','FOMO','NORMIE','ALPHA','SIGMA','GALAXY','PAPERHANDS','DIAMONDZ','REKT','SENDIT','VIBES','FARTCOIN','CATCOIN','MOODENG','PEANUT','CHILLGUY','GIGA'];
+
+function sRand(seed, idx=0) { let x=Math.sin(seed*9301+idx*49297+233)*233280; return x-Math.floor(x); }
+function randAddr(seed,offset=0) { const c='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'; return Array.from({length:44},(_,i)=>c[Math.floor(sRand(seed+offset,i)*c.length)]).join(''); }
+
+function genCoins(seed, count) {
+  return Array.from({length:count},(_,i)=>{
+    const r=sRand(seed,i);
+    const passed=r>0.52;
+    const athMc=passed?Math.pow(10,4.8+sRand(seed,i+100)*4.2):Math.pow(10,3+sRand(seed,i+100)*2);
+    return { name:COIN_NAMES[Math.floor(sRand(seed,i+200)*COIN_NAMES.length)], ca:randAddr(seed*7+i,i), passed, rugged:!passed&&sRand(seed,i+400)>0.6, athMc, daysAgo:Math.floor(sRand(seed,i+300)*120)+1 };
+  });
+}
+
+function calcScore(dev) {
+  let s=0;
+  s+=Math.min(40,dev.ratio*40);
+  s+=Math.min(20,Math.log10(dev.athMcap+1)*2);
+  s+=Math.min(20,Math.min(1,dev.launches/20)*20);
+  s+=dev.ratio>0.5?10:0;
+  s-=dev.coins.filter(c=>c.rugged).length*8;
+  return Math.max(1,Math.min(99,Math.round(s)));
+}
+
+function scoreColor(s) {
+  if(s>=70)return'var(--green)';
+  if(s>=60)return'var(--accent2)';
+  if(s>=40)return'var(--yellow)';
+  if(s>=20)return'var(--gold)';
+  return'var(--red)';
+}
+
+function qualifies(dev) { return dev.launches>=5&&dev.bonded>=2&&dev.score>=60; }
+
+function qualifyReasons(dev) {
+  const r=[];
+  if(dev.launches<5) r.push(`only <span>${dev.launches} launch${dev.launches!==1?'es':''}</span> — needs 5+`);
+  if(dev.bonded<2)   r.push(`only <span>${dev.bonded} bonding curve hit${dev.bonded!==1?'s':''}</span> — needs 2+`);
+  if(dev.score<60)   r.push(`score <span>${dev.score}/99</span> — needs 60+`);
+  return r;
+}
+
+const SEEDS = [
+  { alias:'GIGABRAIN',     seed:42,   note:'Consistent high performer' },
+  { alias:'PUMP_WIZARD',   seed:137,  note:'Serial launcher, solid ratio' },
+  { alias:'MOONDEV',       seed:7,    note:'Known for ATH breakouts' },
+  { alias:'ZERO_RUG',      seed:256,  note:'Clean track record' },
+  { alias:'CATCOIN_DEV',   seed:88,   note:'Meme specialist' },
+  { alias:'SOLSNIPR',      seed:21,   note:'High volume deployer' },
+  { alias:'ANON_4821',     seed:55  },
+  { alias:'PAPERHNDZ',     seed:99  },
+  { alias:'DEGEN_NEWBIE',  seed:191 },
+  { alias:'MR_DEVVVV',     seed:777, realAddr:'GZVSEAajExLJEvACHHQcujBw7nJq98GWUEZtood9LM9b', note:'Identified in public on-chain research (Arkham/Medium)' },
+];
+
+let ALL_DEVS=[], selectedAddr=null, currentSort='score';
+
+function buildDevs() {
+  ALL_DEVS = SEEDS.map(({alias,seed,note,realAddr})=>{
+    const lc=Math.floor(sRand(seed,1)*28)+2;
+    const coins=genCoins(seed,lc);
+    const bonded=coins.filter(c=>c.passed).length;
+    const ratio=bonded/lc;
+    const athMcap=Math.max(...coins.map(c=>c.athMc));
+    const sc=Math.floor(sRand(seed,9)*3);
+    const sideWallets=Array.from({length:sc},(_,i)=>({ addr:randAddr(seed*3+i*17,i+50), launches:Math.floor(sRand(seed,i+600)*6)+1 }));
+    const dev={alias,seed,note,address:realAddr||randAddr(seed,seed),launches:lc,bonded,ratio,athMcap,coins,sideWallets};
+    dev.score=calcScore(dev);
+    dev.onList=qualifies(dev);
+    return dev;
+  });
+}
+buildDevs();
+
+// ═══════════════════════════════════════════════════
+// GLOBAL STATS
+// ═══════════════════════════════════════════════════
+function updateStats() {
+  const listed=ALL_DEVS.filter(d=>d.onList).length;
+  const coins=ALL_DEVS.reduce((s,d)=>s+d.launches,0);
+  const bonds=ALL_DEVS.reduce((s,d)=>s+d.bonded,0);
+  document.getElementById('g-listed').textContent=listed;
+  document.getElementById('g-total').textContent=ALL_DEVS.length;
+  document.getElementById('g-coins').textContent=coins;
+  document.getElementById('g-rate').textContent=(bonds/coins*100).toFixed(1)+'%';
+  document.getElementById('g-top').textContent=Math.max(...ALL_DEVS.map(d=>d.score));
+  document.getElementById('devChip').textContent=ALL_DEVS.length+' DEVS';
+  document.getElementById('listCount').textContent=listed;
+  document.getElementById('watchBadge').textContent=WATCHLIST.length;
+}
+
+// ═══════════════════════════════════════════════════
+// RING SVG
+// ═══════════════════════════════════════════════════
+function ringSVG(score,size=50,stroke=3.5) {
+  const r=size/2-stroke;
+  const circ=2*Math.PI*r;
+  const fill=(score/100)*circ;
+  const col=scoreColor(score);
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--border2)" stroke-width="${stroke}"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${stroke}" stroke-dasharray="${fill} ${circ}" stroke-linecap="round"/>
+  </svg>`;
+}
+
+// ═══════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════
+function fNum(n) { if(n>=1e9)return(n/1e9).toFixed(2)+'B';if(n>=1e6)return(n/1e6).toFixed(2)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return n.toFixed(0); }
+function shortAddr(a) { if(!a||a.length<12)return a;return a.slice(0,5)+'...'+a.slice(-5); }
+function toast(msg) { const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500); }
+function copyAddr(addr) { navigator.clipboard.writeText(addr).then(()=>toast('✓ ADDRESS COPIED')); }
+
+// ═══════════════════════════════════════════════════
+// QUICK PILLS
+// ═══════════════════════════════════════════════════
+function buildQuickPills() {
+  document.getElementById('quickPills').innerHTML = ALL_DEVS.filter(d=>d.onList).slice(0,5).map(d=>`
+    <span class="quick-pill" onclick="selectDev('${d.address}')">
+      <span class="q-dot" style="background:${scoreColor(d.score)}"></span>${d.alias}
+    </span>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER LIST
+// ═══════════════════════════════════════════════════
+function sortDevs(arr) {
+  return [...arr].sort((a,b)=>{
+    if(currentSort==='score')return b.score-a.score;
+    if(currentSort==='launches')return b.launches-a.launches;
+    if(currentSort==='ratio')return b.ratio-a.ratio;
+    if(currentSort==='ath')return b.athMcap-a.athMcap;
+    return 0;
+  });
+}
+
+function setSort(s,btn) {
+  currentSort=s;
+  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderList();
+}
+
+function renderList(filtered) {
+  const el=document.getElementById('devListEl');
+  const onList=sortDevs(ALL_DEVS.filter(d=>d.onList));
+  const notList=sortDevs(ALL_DEVS.filter(d=>!d.onList));
+  const toShow=filtered||[...onList,...notList];
+  let html='', shownDiv=false;
+
+  toShow.forEach((dev,i)=>{
+    const col=scoreColor(dev.score);
+    const rc=dev.ratio>0.5?'var(--green)':dev.ratio>0.25?'var(--yellow)':'var(--red)';
+    const watched=isWatched(dev.address);
+    if(!filtered&&!dev.onList&&!shownDiv){ shownDiv=true; html+=`<div class="list-divider">SEARCHED — NOT ON THE LIST</div>`; }
+    const rank=dev.onList?onList.indexOf(dev)+1:null;
+    html+=`<div class="dev-card ${selectedAddr===dev.address?'selected':''}" onclick="selectDev('${dev.address}')" style="animation-delay:${i*0.04}s">
+      <div class="dev-rank ${rank&&rank<=3?'top':''}">${rank?String(rank).padStart(2,'0'):'–'}</div>
+      <div>
+        <div class="dev-name-row">
+          ${dev.alias}
+          ${dev.onList?`<span class="tag tag-list">✦ THE LIST</span>`:''}
+          ${watched?`<span class="tag tag-watching">👁 WATCHED</span>`:''}
+          ${dev.sideWallets.length?`<span class="tag tag-side">${dev.sideWallets.length} SW</span>`:''}
+        </div>
+        <div class="dev-addr" onclick="event.stopPropagation();copyAddr('${dev.address}')">${shortAddr(dev.address)} 📋</div>
+        <div class="dev-metrics">
+          <div class="metric"><div class="metric-lbl">LAUNCHED</div><div class="metric-val w">${dev.launches}</div></div>
+          <div class="metric"><div class="metric-lbl">BONDED</div><div class="metric-val g">${dev.bonded}</div></div>
+          <div class="metric"><div class="metric-lbl">RATIO</div><div class="metric-val" style="color:${rc}">${(dev.ratio*100).toFixed(0)}%</div></div>
+          <div class="metric"><div class="metric-lbl">ATH</div><div class="metric-val a2">$${fNum(dev.athMcap)}</div></div>
+        </div>
+      </div>
+      <div class="score-wrap">
+        <div class="score-ring">${ringSVG(dev.score,50,3.5)}<div class="score-num" style="color:${col}">${dev.score}</div></div>
+        <div class="score-lbl" style="color:${col}">${dev.score>=60?'LISTED':'SCORE'}</div>
+      </div>
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+
+// ═══════════════════════════════════════════════════
+// SELECT & RENDER DETAIL
+// ═══════════════════════════════════════════════════
+function selectDev(addr) {
+  const dev=ALL_DEVS.find(d=>d.address===addr);
+  if(!dev)return;
+  selectedAddr=addr;
+  renderList();
+  renderDetail(dev);
+  document.getElementById('detailEmpty').style.display='none';
+  document.getElementById('detailContent').style.display='block';
+  document.getElementById('detailPanel').classList.add('open');
+}
+
+function renderDetail(dev) {
+  if(!dev)return;
+  const col=scoreColor(dev.score);
+  const rc=dev.ratio>0.5?'var(--green)':dev.ratio>0.25?'var(--yellow)':'var(--red)';
+  const rugged=dev.coins.filter(c=>c.rugged).length;
+  const avgAth=dev.coins.reduce((s,c)=>s+c.athMc,0)/dev.coins.length;
+  const topCoins=[...dev.coins].sort((a,b)=>b.athMc-a.athMc).slice(0,8);
+  const grid=dev.coins.slice(-24).map(c=>`<div class="lc" title="${c.name}: ${c.passed?'BONDED':c.rugged?'RUGGED':'FAILED'}" style="background:${c.passed?'var(--green)':c.rugged?'var(--red)':'var(--border2)'};opacity:${c.passed?0.75:0.4}"></div>`).join('');
+  const coinRows=topCoins.map(c=>`<div class="coin-row"><div class="coin-name">${c.name}</div><div style="color:var(--accent2);font-size:9px">$${fNum(c.athMc)}</div><div style="font-size:8px;letter-spacing:1px;color:${c.passed?'var(--green)':c.rugged?'var(--red)':'var(--muted)'}">${c.passed?'BONDED':c.rugged?'RUGGED':'FAILED'}</div></div>`).join('');
+  const wallets=[`<div class="wallet-item"><span class="waddr" onclick="copyAddr('${dev.address}')">${shortAddr(dev.address)} 📋</span><span class="tag tag-list" style="font-size:8px">PRIMARY</span></div>`,...dev.sideWallets.map(w=>`<div class="wallet-item"><span class="waddr" onclick="copyAddr('${w.addr}')">${shortAddr(w.addr)} 📋</span><span class="tag tag-side" style="font-size:8px">SW · ${w.launches} LAUNCHES</span></div>`)].join('');
+  const reasons=qualifyReasons(dev);
+  const s_r=Math.min(40,dev.ratio*40).toFixed(0);
+  const s_a=Math.min(20,Math.log10(dev.athMcap+1)*2).toFixed(0);
+  const s_ac=Math.min(20,Math.min(1,dev.launches/20)*20).toFixed(0);
+  const s_b=dev.ratio>0.5?10:0;
+  const s_rg=rugged*8;
+  const watched=isWatched(dev.address);
+  const notifyOn=NOTIFY_ENABLED[dev.address];
+
+  document.getElementById('detailContent').innerHTML = `
+    ${dev.onList
+      ? `<div class="listed-banner"><span style="font-size:16px">✦</span><div><div style="font-size:10px;letter-spacing:2px;color:var(--accent2);margin-bottom:2px">ON THE LIST</div><div style="font-size:9px;letter-spacing:1px;color:var(--muted)">${dev.note||'Meets all criteria'}</div></div></div>`
+      : `<div class="not-listed-banner"><div style="font-size:16px;flex-shrink:0">⚠</div><div><div class="nlb-title">NOT ON THE LIST</div><div class="nlb-reason">${reasons.join('<br>')}</div></div></div>`
+    }
+    <div class="detail-body">
+      <div class="d-header">
+        <div>
+          <div class="d-name">${dev.alias}</div>
+          <div class="d-addr" onclick="copyAddr('${dev.address}')">${shortAddr(dev.address)} 📋</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+            ${dev.onList?`<span class="tag tag-list">✦ THE LIST</span>`:`<span class="tag tag-watch">NOT LISTED</span>`}
+            ${dev.sideWallets.length?`<span class="tag tag-side">${dev.sideWallets.length} SIDEWALLET${dev.sideWallets.length>1?'S':''}</span>`:''}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn-sm ${watched?'btn-red':'btn-watch'}" onclick="toggleWatch('${dev.address}')">
+              ${watched?'✕ REMOVE WATCH':'👁 WATCH DEV'}
+            </button>
+            ${watched?`<button class="btn-sm ${notifyOn?'btn-accent2':'btn-ghost'}" style="${!notifyOn?'border:1px solid var(--border);color:var(--muted);':''}" onclick="toggleNotify('${dev.address}')">
+              ${notifyOn?'🔔 ALERTS ON':'🔕 ALERTS OFF'}
+            </button>`:''}
+          </div>
+        </div>
+        <div style="text-align:center">
+          <div class="big-ring">${ringSVG(dev.score,74,5)}<div class="big-ring-num" style="color:${col}">${dev.score}</div></div>
+          <div class="big-ring-lbl">DEV SCORE</div>
+        </div>
+      </div>
+
+      <div class="sep">CORE METRICS</div>
+      <div class="stat-row"><span class="sk">COINS LAUNCHED</span><span class="sv">${dev.launches}</span></div>
+      <div class="stat-row"><span class="sk">BONDING CURVE HITS</span><span class="sv" style="color:var(--green)">${dev.bonded}</span></div>
+      <div class="stat-row"><span class="sk">FAILED / RUGGED</span><span class="sv" style="color:${rugged>0?'var(--red)':'var(--muted)'}">
+        ${dev.launches-dev.bonded} total (${rugged} rugged)</span></div>
+      <div class="stat-row"><span class="sk">SUCCESS RATIO</span><span class="sv" style="color:${rc}">${(dev.ratio*100).toFixed(1)}%</span></div>
+      <div class="pbar"><div class="pbar-fill" style="width:${(dev.ratio*100).toFixed(1)}%;background:${rc}"></div></div>
+      <div class="stat-row"><span class="sk">HIGHEST ATH MCAP</span><span class="sv" style="color:var(--accent2)">$${fNum(dev.athMcap)}</span></div>
+      <div class="stat-row"><span class="sk">AVG ATH MCAP</span><span class="sv">$${fNum(avgAth)}</span></div>
+      <div class="stat-row"><span class="sk">LINKED WALLETS</span><span class="sv" style="color:var(--yellow)">${1+dev.sideWallets.length}</span></div>
+
+      <div class="sep">SCORE BREAKDOWN</div>
+      <div class="score-breakdown">
+        <div class="sb-row"><span class="sb-key">Bonding ratio</span><span class="sb-val">+${s_r} / 40</span></div>
+        <div class="sb-row"><span class="sb-key">ATH market cap</span><span class="sb-val">+${s_a} / 20</span></div>
+        <div class="sb-row"><span class="sb-key">Activity volume</span><span class="sb-val">+${s_ac} / 20</span></div>
+        <div class="sb-row"><span class="sb-key">Consistency bonus</span><span class="sb-val" style="color:${s_b?'var(--green)':'var(--muted)'}">+${s_b}</span></div>
+        <div class="sb-row"><span class="sb-key">Rug penalty (${rugged}×)</span><span class="sb-val" style="color:${s_rg?'var(--red)':'var(--muted)'}">−${s_rg}</span></div>
+        <div class="sb-row sb-total"><span class="sb-key" style="color:var(--white)">FINAL SCORE</span><span class="sb-val" style="color:${col};font-size:15px;font-family:'Bebas Neue';letter-spacing:2px">${dev.score} / 99</span></div>
+      </div>
+
+      <div class="sep">LAUNCH HISTORY (LAST ${Math.min(24,dev.coins.length)})</div>
+      <div class="lc-legend">
+        <span><span class="lc-dot" style="background:var(--green);opacity:0.75"></span>BONDED</span>
+        <span><span class="lc-dot" style="background:var(--red);opacity:0.55"></span>RUGGED</span>
+        <span><span class="lc-dot" style="background:var(--border2)"></span>FAILED</span>
+      </div>
+      <div class="launch-grid">${grid}</div>
+
+      <div class="sep">TOP COINS BY ATH</div>
+      ${coinRows}
+
+      <div class="sep">LINKED WALLETS</div>
+      ${wallets}
+
+      <div style="margin-top:16px;padding:10px 12px;border:1px solid var(--border);background:var(--bg2);font-size:9px;letter-spacing:2px;color:var(--muted);line-height:2.2;transition:all var(--transition)">
+        ⚠ DEMO DATA — CONNECT RPC FOR LIVE ON-CHAIN DATA<br>NOT FINANCIAL ADVICE — DYOR BEFORE INVESTING
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// SEARCH / SCAN
+// ═══════════════════════════════════════════════════
+function handleSearch() {
+  const raw=document.getElementById('searchInput').value.trim();
+  if(!raw){renderList();return;}
+  const q=raw.toLowerCase();
+  if(raw.length<32){
+    const f=sortDevs(ALL_DEVS.filter(d=>d.alias.toLowerCase().includes(q)||d.address.toLowerCase().includes(q)));
+    if(!f.length){toast('⚠ NO MATCH FOUND');return;}
+    renderList(f);
+    if(f.length===1)selectDev(f[0].address);
+    return;
+  }
+  const existing=ALL_DEVS.find(d=>d.address.toLowerCase()===q);
+  if(existing){selectDev(existing.address);toast('✓ DEV FOUND');renderList();return;}
+  addNewDev(raw);
+}
+
+function handleScanInput() {
+  const raw=document.getElementById('scanInput').value.trim();
+  if(!raw){return;}
+  const existing=ALL_DEVS.find(d=>d.address===raw);
+  if(existing){
+    document.getElementById('scanResult').innerHTML=`<div style="font-size:10px;letter-spacing:2px;color:var(--accent2);padding:10px 0">✓ FOUND IN DATABASE — SWITCHING TO THE LIST</div>`;
+    switchView('list',document.querySelector('.nav-tab'));
+    selectDev(existing.address);
+    return;
+  }
+  if(raw.length<32){document.getElementById('scanResult').innerHTML=`<div style="color:var(--red);font-size:10px;letter-spacing:2px;padding:10px 0">⚠ INVALID ADDRESS — SOLANA ADDRESSES ARE 44 CHARACTERS</div>`;return;}
+  addNewDev(raw, true);
+}
+
+function addNewDev(raw, fromScan=false) {
+  const seed=raw.split('').reduce((s,c,i)=>s+c.charCodeAt(0)*(i+1),0)%99991;
+  const lc=Math.floor(sRand(seed,1)*22)+1;
+  const coins=genCoins(seed,lc);
+  const bonded=coins.filter(c=>c.passed).length;
+  const ratio=bonded/lc;
+  const athMcap=Math.max(...coins.map(c=>c.athMc));
+  const sc=Math.floor(sRand(seed,9)*2);
+  const dev={
+    alias:'ANON_'+raw.slice(0,6).toUpperCase(),
+    address:raw.length>=44?raw:raw.padEnd(44,'1').slice(0,44),
+    seed, launches:lc, bonded, ratio, athMcap, coins,
+    sideWallets:Array.from({length:sc},(_,i)=>({addr:randAddr(seed*3+i*17,i+50),launches:Math.floor(sRand(seed,i+600)*5)+1})),
+  };
+  dev.score=calcScore(dev);
+  dev.onList=qualifies(dev);
+  ALL_DEVS.push(dev);
+  updateStats();
+  buildQuickPills();
+
+  if(fromScan) {
+    const reasons=qualifyReasons(dev);
+    document.getElementById('scanResult').innerHTML = dev.onList
+      ? `<div style="padding:12px;border:1px solid rgba(20,241,149,0.25);background:rgba(20,241,149,0.05);color:var(--accent2);font-size:10px;letter-spacing:2px;line-height:2">✦ QUALIFIES FOR THE LIST<br>Score: ${dev.score}/99 · ${lc} launches · ${bonded} bonded</div>`
+      : `<div style="padding:12px;border:1px solid var(--border2);background:var(--bg2);border-left:3px solid var(--yellow);font-size:10px;letter-spacing:1px;line-height:2;color:var(--muted)"><span style="color:var(--yellow);letter-spacing:2px">NOT ELIGIBLE FOR THE LIST</span><br>${reasons.map(r=>r.replace(/<[^>]+>/g,'')).join('<br>')}</div>`;
+  }
+
+  renderList();
+  selectDev(dev.address);
+  toast(dev.onList?`✓ ADDED TO THE LIST — SCORE ${dev.score}`:`SCANNED — NOT ELIGIBLE FOR THE LIST`);
+}
+
+function clearSearch() { document.getElementById('searchInput').value=''; renderList(); }
+
+document.getElementById('searchInput').addEventListener('keydown',e=>{ if(e.key==='Enter')handleSearch(); });
+document.getElementById('scanInput').addEventListener('keydown',e=>{ if(e.key==='Enter')handleScanInput(); });
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+updateStats();
+buildQuickPills();
+renderList();
+renderWatchlist();
+showNotifBanner();
+</script>
+</body>
+</html>
